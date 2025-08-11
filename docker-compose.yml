@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-adonis
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: adonisdb
+      MYSQL_USER: adonis
+      MYSQL_PASSWORD: root123
+    ports:
+      - '3306:3306'
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+# codigo para rodar o container do mysql
+# docker run --name mysql-adonis -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=adonisdb -e MYSQL_USER=adonis -e MYSQL_PASSWORD=root123 -p 3306:3306 -d mysql:8.0
